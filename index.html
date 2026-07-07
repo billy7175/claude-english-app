@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>워드픽 - 영어 단어 학습</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📚 워드픽</h1>
+      <div class="streak" id="streak">🔥 0일 연속</div>
+    </header>
+
+    <div class="progress-card">
+      <div class="label">
+        <span id="progress-text">단어 0/0</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="level-select">
+      <button class="level-btn" data-level="beginner">초급</button>
+      <button class="level-btn" data-level="intermediate">중급</button>
+      <button class="level-btn" data-level="advanced">고급</button>
+    </div>
+
+    <!-- 플래시카드 -->
+    <section class="view" id="view-flashcard">
+      <div class="card-counter" id="card-counter">1 / 20</div>
+      <div class="flashcard-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face front">
+            <div class="card-word" id="card-word">apple</div>
+            <button class="speak-btn" id="card-speak">🔊 발음 듣기</button>
+            <div class="card-hint">카드를 눌러 뜻 확인하기</div>
+          </div>
+          <div class="card-face back">
+            <div class="card-meaning" id="card-meaning">사과</div>
+            <div class="card-example" id="card-example"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <button class="btn-nav" id="btn-prev">← 이전</button>
+        <button class="btn-again" id="btn-again">🤔 다시 볼래요</button>
+        <button class="btn-know" id="btn-know">✅ 외웠어요</button>
+      </div>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section class="view hidden" id="view-quiz">
+      <div class="quiz-card" id="quiz-body"></div>
+    </section>
+
+    <!-- 단어장 -->
+    <section class="view hidden" id="view-words">
+      <div class="word-list" id="word-list"></div>
+    </section>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard"><span class="icon">🃏</span>카드 학습</button>
+    <button class="tab-btn" data-tab="quiz"><span class="icon">✏️</span>퀴즈</button>
+    <button class="tab-btn" data-tab="words"><span class="icon">📖</span>단어장</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

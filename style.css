@@ -1,0 +1,357 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #6b7280;
+  --primary: #4f6ef7;
+  --primary-dark: #3b55d9;
+  --accent: #f7b84f;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --border: #e5e9f2;
+  --shadow: 0 8px 24px rgba(28, 35, 51, 0.08);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151f;
+    --card: #1c2130;
+    --text: #eef1f8;
+    --muted: #9aa3b5;
+    --border: #2b3145;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 100px;
+}
+
+/* ── 헤더 ───────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.streak {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+/* ── 진행률 ─────────────────────────── */
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.progress-card .label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ── 레벨 선택 ──────────────────────── */
+.level-select {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.level-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ── 탭 ─────────────────────────────── */
+.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.tab-btn {
+  flex: 1;
+  max-width: 140px;
+  padding: 10px 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tab-btn .icon { font-size: 1.3rem; }
+
+.tab-btn.active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+/* ── 플래시카드 ─────────────────────── */
+.flashcard-scene {
+  perspective: 1000px;
+  margin-bottom: 16px;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.card-face.back { transform: rotateY(180deg); }
+
+.card-word { font-size: 2.4rem; font-weight: 800; }
+.card-meaning { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+.card-example { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+.card-hint { font-size: 0.8rem; color: var(--muted); }
+
+.speak-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.card-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.card-controls button {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.card-controls button:active { transform: scale(0.97); }
+
+.btn-again { background: color-mix(in srgb, var(--danger) 14%, var(--card)); color: var(--danger); }
+.btn-know { background: color-mix(in srgb, var(--success) 14%, var(--card)); color: var(--success); }
+.btn-nav { background: var(--card); border: 1px solid var(--border) !important; color: var(--muted); border: none; }
+
+.card-counter {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+/* ── 퀴즈 ───────────────────────────── */
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 24px;
+}
+
+.quiz-question {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.quiz-question .word { font-size: 2.2rem; font-weight: 800; margin-bottom: 6px; }
+.quiz-question .prompt { color: var(--muted); font-size: 0.9rem; }
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quiz-option:hover:not(:disabled) { border-color: var(--primary); }
+.quiz-option.correct { background: color-mix(in srgb, var(--success) 18%, var(--card)); border-color: var(--success); color: var(--success); }
+.quiz-option.wrong { background: color-mix(in srgb, var(--danger) 18%, var(--card)); border-color: var(--danger); color: var(--danger); }
+.quiz-option:disabled { cursor: default; }
+
+.quiz-score {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.quiz-next {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-next:hover { background: var(--primary-dark); }
+
+.quiz-result {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.quiz-result .big { font-size: 3rem; margin-bottom: 8px; }
+.quiz-result h2 { margin-bottom: 8px; }
+.quiz-result p { color: var(--muted); margin-bottom: 20px; }
+
+/* ── 단어장 ─────────────────────────── */
+.word-list { display: grid; gap: 10px; }
+
+.word-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.word-item .info .en { font-weight: 700; font-size: 1.05rem; }
+.word-item .info .ko { color: var(--muted); font-size: 0.88rem; }
+
+.word-item .badges { display: flex; align-items: center; gap: 8px; }
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge.learned { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.badge.learning { background: color-mix(in srgb, var(--accent) 20%, transparent); color: #b47b13; }
+
+.mini-speak {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
